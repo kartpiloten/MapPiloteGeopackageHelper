@@ -13,20 +13,20 @@
     <RepositoryType>git</RepositoryType>
     <PackageIcon>MPGeoPackageHelper3.png</PackageIcon>
     <PackageTags>geopackage;sqlite;gis;geospatial;netTopologySuite;spatial;ogc;vector;features;geometry;point;polygon;linestring;sweref99;epsg;crs;async;fluent-api</PackageTags>
-    <Version>1.4.1</Version>
+    <Version>1.5.0</Version>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <PackageReleaseNotes>v1.4.1: Bug fix - Layer extent now calculated from actual geometry data so QGIS "Zoom to Layer" works correctly. Added buffer around extent for better visualization.</PackageReleaseNotes>
+    <PackageReleaseNotes>v1.5.0: PRAGMA user_version now set to encode GeoPackage version (10300) alongside application_id, per spec Requirement 2. Bumped SQLitePCLRaw.bundle_e_sqlite3. Added identification tests and README_Extended.md.</PackageReleaseNotes>
     <PackageRequireLicenseAcceptance>False</PackageRequireLicenseAcceptance>
     <PackageLicenseFile>Licens.txt</PackageLicenseFile>
-    <FileVersion>1.4.1</FileVersion>
-    <AssemblyVersion>1.4.1</AssemblyVersion>
+    <FileVersion>1.5.0</FileVersion>
+    <AssemblyVersion>1.5.0</AssemblyVersion>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.Data.Sqlite.Core" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Data.Sqlite.Core" Version="10.0.11" />
     <PackageReference Include="NetTopologySuite" Version="2.6.0" />
-    <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="3.0.2" />
+    <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="3.0.5" />
   </ItemGroup>
 
   <!-- Ensure the icon is packed at the root so it matches PackageIcon -->
@@ -39,6 +39,7 @@
       <Pack>True</Pack>
       <PackagePath>\</PackagePath>
     </None>
+    <None Include="..\README_Extended.md" />
     <None Include="Properties\MPGeoPackageHelper3.png" Pack="True" PackagePath="\" />
   </ItemGroup>
 

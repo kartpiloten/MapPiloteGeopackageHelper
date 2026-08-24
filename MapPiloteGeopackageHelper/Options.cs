@@ -167,3 +167,7 @@ public sealed record ValidationResult(
     /// <param name="errors">The validation errors.</param>
     public static ValidationResult Failure(params string[] errors) => new(false, [.. errors]);
 }
+
+// Must specify geometry type explicitly
+//var options = new LayerCreateOptions("POLYGON");
+//var options = new LayerCreateOptions("LINESTRING", Srid: 4326);

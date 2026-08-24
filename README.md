@@ -112,7 +112,17 @@ Open the generated `.gpkg` files in QGIS, ArcGIS, or any GIS software!
   - gpkg_geometry_columns: https://www.geopackage.org/spec/#_geometry_columns
 - **Binary geometry format** - https://www.geopackage.org/spec/#gpb_format
 
+For deeper technical background (e.g. how GeoPackage version identification works at the SQLite
+header level), see [README_Extended.md](README_Extended.md).
+
 ## Version History
+
+### v1.5.0
+- **Added**: `PRAGMA user_version` is now set (10300) when creating GeoPackages, encoding the
+  GeoPackage version (1.3.0) in the SQLite header alongside `application_id`, per spec Requirement 2
+- **Updated**: Bumped `SQLitePCLRaw.bundle_e_sqlite3` to latest stable version
+- **Added**: Tests verifying `application_id` and `user_version` header fields
+- **Docs**: Added `README_Extended.md` with deeper technical background on GeoPackage/SQLite header identification
 
 ### v1.4.1
 - Improve geometry type validation and test output handling

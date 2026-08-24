@@ -92,9 +92,19 @@ internal partial class CMPGeopackageUtils
     [GeneratedRegex(@"^[a-zA-Z_][a-zA-Z0-9_]*$")]
     private static partial Regex IdentifierRegex();
 
+    /// <summary>
+    /// GeoPackage user_version value, encoded per the spec as major*10000 + minor*100 + patch.
+    /// 10300 indicates GeoPackage version 1.3.0.
+    /// </summary>
+    internal const int GEOPACKAGE_USER_VERSION = 10300;
+
     internal static void CreateGeoPackageMetadataTables(SqliteConnection connection)
     {
+        // Identify the file as a GeoPackage (0x47504B47 = "GPKG" in ASCII).
         ExecuteCommand(connection, "PRAGMA application_id = 1196444487");
+
+        // Encode the specific GeoPackage version per spec Requirement 2.
+        ExecuteCommand(connection, $"PRAGMA user_version = {GEOPACKAGE_USER_VERSION}");
 
         const string createSrsTable = @"
         CREATE TABLE gpkg_spatial_ref_sys (
