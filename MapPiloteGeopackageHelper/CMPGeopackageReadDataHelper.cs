@@ -36,7 +36,7 @@ public static class CMPGeopackageReadDataHelper
     internal static List<string> GetContentTableNames(string geoPackageFilePath)
     {
         List<string> tableNames = [];
-        using SqliteConnection connection = new($"Data Source={geoPackageFilePath}");
+        using SqliteConnection connection = new($"Data Source={geoPackageFilePath};Mode=ReadOnly");
         connection.Open();
 
         const string queryFile = "SELECT table_name FROM gpkg_contents";
@@ -61,7 +61,7 @@ public static class CMPGeopackageReadDataHelper
         if (!File.Exists(geoPackageFilePath))
             throw new FileNotFoundException($"GeoPackage file not found: {geoPackageFilePath}");
 
-        using SqliteConnection connection = new($"Data Source={geoPackageFilePath}");
+        using SqliteConnection connection = new($"Data Source={geoPackageFilePath};Mode=ReadOnly");
         connection.Open();
 
         List<SrsInfo> srsList = [];
@@ -163,7 +163,7 @@ public static class CMPGeopackageReadDataHelper
     {
         CMPGeopackageUtils.ValidateIdentifier(tableName, "table name");
         
-        using SqliteConnection connection = new($"Data Source={geoPackageFilePath}");
+        using SqliteConnection connection = new($"Data Source={geoPackageFilePath};Mode=ReadOnly");
         connection.Open();
 
         string sql = $"SELECT * FROM {tableName} ORDER BY pipos_id";
@@ -263,7 +263,7 @@ public static class CMPGeopackageReadDataHelper
         CMPGeopackageUtils.ValidateIdentifier(tableName, "table name");
         CMPGeopackageUtils.ValidateIdentifier(geometryColumn, "geometry column name");
         
-        using SqliteConnection connection = new($"Data Source={geoPackageFilePath}");
+        using SqliteConnection connection = new($"Data Source={geoPackageFilePath};Mode=ReadOnly");
         connection.Open();
 
         string sql = $"SELECT * FROM {tableName}";
@@ -388,7 +388,7 @@ public static class CMPGeopackageReadDataHelper
         CMPGeopackageUtils.ValidateIdentifier(tableName, "table name");
         CMPGeopackageUtils.ValidateIdentifier(geometryColumn, "geometry column name");
         
-        using SqliteConnection connection = new($"Data Source={geoPackageFilePath}");
+        using SqliteConnection connection = new($"Data Source={geoPackageFilePath};Mode=ReadOnly")
         connection.Open();
 
         List<ColumnInfo> columns = [];
